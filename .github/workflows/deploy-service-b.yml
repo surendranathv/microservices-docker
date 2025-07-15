@@ -1,0 +1,21 @@
+name: Deploy Service B
+
+on:
+  push:
+    paths:
+      - 'service-b/**'
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image for Service B
+        run: |
+          docker build -t service-b ./service-b
+
+      - name: Run Docker Container for Service B
+        run: |
+          docker run --rm service-b
